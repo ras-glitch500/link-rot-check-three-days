@@ -3,6 +3,8 @@
 
 Day 1 of 3 (RAISIN). Standard library only. Writes the guest book to entry.txt in
 /output (or MAKEFUN_OUTPUT_DIR when set), so the grader's runs produce the same bytes.
+The book is Nora's three days at Link Rot Check; each later day is added as a new
+block after the shop's first day, stamps chained by their first and last letters.
 """
 
 import os
@@ -21,7 +23,10 @@ def write_entry(out_dir):
 
 
 def main():
-    path = write_entry(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    if out_dir == "/output" and not os.path.isdir("/output") and os.name == "nt":
+        out_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
+    path = write_entry(out_dir)
     print("wrote " + path + " (%d chars)" % len(ENTRY))
 
 
